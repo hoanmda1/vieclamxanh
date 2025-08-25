@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chào mừng bạn truy cập hệ thống</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-form.css') }}">
+</head>
+<body>
+    <p> 👋 Chào <b>{{ username }}</b>, bạn đã đăng nhập thành công! </p> 
+    📄 <a href="{{ url_for('form') }}"><b>Nhập Phiếu Khảo sát</b></a><br><br><!-- goi đến def hiển thị form nhap -->
+	
+	🧾 <a href="{{ url_for('list_phieu') }}"><b>Quản Lý Phiếu Nhập</b></a><br><br><!-- goi đến def hiển thị list -->
+	
+
+	📈 Thống Kê Phiếu Nhập<br><br>
+
+	📚 Tài Liệu Hướng Dẫn<br><br>
+	
+	💬 Liên Hệ<br><br>
+	
+	🌍 <a href="{{ url_for('logout') }}"><b>ĐĂNG XUẤT</b></a><br><br>
+
+</body>
+</html>

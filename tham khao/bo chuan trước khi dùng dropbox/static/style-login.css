@@ -1,0 +1,58 @@
+	    body {
+	      font-family: Arial, sans-serif;
+	      margin: 0;
+	      background-color: #f2f2f2;
+	    }
+	    .container {
+	      display: flex;
+	      height: 100vh;
+	    }
+	    .trai,.phai {
+	      flex: 1;
+	      padding: 40px;
+	      box-sizing: border-box;
+	    }
+	    .trai {
+	      background-color: #ffffff;
+	      border-right: 1px solid #ccc;
+	      text-align: center;
+	    }
+	    .phai {
+	      background-color: #ffffff;
+	      text-align: center;
+	  	}
+	  	 .Trai-tren {
+	      text-align: center; 
+	      font-family: time new roman;
+	      font-weight: bold;
+	      font-size: 18px;
+	      border: 1px solid #ffffff;
+	      border-radius: 2px;
+	      width: 520px;
+	      padding: 10px 30px;
+	      background-color: #5CACEE;
+	    }
+	    .Trai-duoi {
+	      border: 1px solid #ccc;
+	      border-radius: 12px;
+	      width: 520px;
+	      padding: 10px 30px;
+	      background-color: #5CACEE;
+	    }
+	    h2 {
+	      color: #333;
+	      font-size: 18px;
+	      margin-bottom: 30px;
+	      text-align: center;
+	      font-family: time new roman;
+	    }
+	    p {
+	      font-family: time new roman;
+	      text-align: center;
+	      font-weight: bold;
+	    }
+	    label {
+	      display: block;
+	      margin-bottom: 8px;
+	      font-weight: bold;
+	    }

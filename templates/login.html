@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập phần mềm</title>
+  <!-- copy đoạn này để lấy các css trong style.css nằm ở thư mục static nhìn html gọn hơn-->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style-login.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="trai">
+        <div class='Trai-tren'>🏗️ HỆ THỐNG ĐIỀU TRA VIỆC LÀM XANH</div>
+        <h2 class='Trai-duoi'> 🌍 ĐĂNG NHẬP PHẦN MỀM<br><br>
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                <p>{{ form.username.label }}<br>{{ form.username(size=40) }}</p>
+                <p>{{ form.password.label }}<br>{{ form.password(size=40) }}</p>    
+                <div>
+                    {{ form.submit() }}
+                </div>
+            </form>
+        </h2>
+<!-- thông báo lỗi nếu đăng nhập sai-->
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                <ul>
+                  {% for message in messages %}
+                    <div style="color: red; font-weight: bold; margin-bottom: 10px;">
+                    {{ message }}
+                    </div>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% endwith %}
+<!-- hết đoạn code hông báo lỗi nếu đăng nhập sai-->
+    </div>
+    <div class="phai">
+        <img src="{{ url_for('static', filename='img/Logo_BTC.png') }}" alt="" width="150">
+        <h2>BỘ TÀI CHÍNH<br>VIỆN CHIẾN LƯỢC VÀ CHÍNH SÁCH KINH TẾ - TÀI CHÍNH</h2>
+        <p>Địa chỉ: Số 65, Phường Văn Miếu - Quốc Tử Giám, TP. Hà Nội.</p>
+        <p>Liên hệ: Anh.Nguyễn Công Hoan</p>
+        <p>Email: nguyenconghoan@.mof.gov.vn</p>
+        <p><img src="{{ url_for('static', filename='img/MOBI.png') }}" alt="" width="27"> 036.336.76.96</p>
+        <p><img src="{{ url_for('static', filename='img/ZALO.png') }}" alt="" width="27"> 036.336.76.96</p>
+    </div>
+  </div>
+</body>
+S

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <title>Phiếu Diều tra</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style-form.css') }}">
+</head>
+<body>
+    <h2>Phiếu Điều tra</h2>
+    <div class="form-container">
+      <div class="form-left">
+      <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="form-group"><label>Người nhập phiếu:</label><input type="text" name="nguoinhap" value="{{ form.nguoinhap.data }}" readonly></div>
+        <div class="form-group"><label>Mã phiếu:</label><input type="number" name="maphieu" value="{{ form.maphieu.data }}"></div>
+        <div class="form-group">{{ form.ten.label }}{{ form.ten }}</div>
+        <div class="form-group">{{ form.tuoi.label }}{{ form.tuoi }}</div>
+        <div class="form-group">{{ form.mausac.label }}{{ form.mausac }}</div>
+        <div class="form-group">{{ form.gioitinh.label }} {{ form.gioitinh }}</div>
+        <div class="form-group">{{ form.sothich.label }} {{ form.sothich }}</P></div>
+        
+        <div class="submit-button">{{ form.submit() }}</div>
+      </form>
+    <!-- Kết thúc from-->     
+      </div>
+      
+      <div class="form-right">
+      <h3>DANH SÁCH LỖI</h3>
+         <!-- Hien thi loi ve ten--> 
+        <ul>
+          {% for error in errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    
+ 
+  <!-- hiển thị câu hỏi lựa chọn sở thích theo giới tính-->
+  <!-- Đoạn nscript phải đặt ở dưới form mới hiện thị, nếu đặt ở phía trên trước form sẽ không hiển thị được-->
+<script>
+    // Bắt đầu xử lý lựa chởn thích theo giới tính
+    const luaChon = {{ lua_chon|tojson|safe }};
+    const genderSelect = document.querySelector('select[name="gioitinh"]');
+    const hobbySelect = document.querySelector('select[name="sothich"]');
+
+    function capNhatSoThich() {
+        const gt = genderSelect.value;
+        hobbySelect.innerHTML = ''; // Xóa các lựa chọn cũ
+        if (luaChon[gt]) {
+          luaChon[gt].forEach(([value, label]) => {
+              const option = document.createElement('option');
+              option.value = value;
+              option.text = label;
+              hobbySelect.appendChild(option);
+          });
+        }
+      }
+
+    genderSelect.addEventListener('change', capNhatSoThich);
+    document.addEventListener('DOMContentLoaded', capNhatSoThich);
+    // Kết thúc đoạn chọn sở thích theo giới tính
+</script>
+</body>
+</html>

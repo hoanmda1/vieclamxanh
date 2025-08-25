@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập phần mềm</title>
+  <!-- copy đoạn này để lấy các css trong style.css nằm ở thư mục static nhìn html gọn hơn-->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style-login.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="trai">
+    	<div class='Trai-tren'>HỆ THỐNG ĐIỀU TRA VIỆC LÀM XANH</div>
+	  	<h2 class='Trai-duoi'> 🔐 ĐĂNG NHẬP PHẦN MỀM<br><br>
+		    <form method="POST">
+		        <label>Tên đăng nhập:</label><br>
+		        	<input type="text" name="username"><br><br>
+		        <label>Mật khẩu:</label><br>
+		        	<input type="password" name="password"><br><br>
+		        	<input type="submit" value="Đăng nhập">
+		    </form>
+		</h2>
+<!-- thông báo lỗi nếu đăng nhập sai-->
+		{% if error %}
+  			<div style="color: red; font-weight: bold; margin-bottom: 10px;">
+    			{{ error }}
+  			</div>
+		{% endif %}
+<!-- hết đoạn code hông báo lỗi nếu đăng nhập sai-->
+    </div>
+
+    <div class="phai">
+      	<img src="{{ url_for('static', filename='img/Logo_BTC.png') }}" alt="" width="150">
+        <h2>BỘ TÀI CHÍNH<br>VIỆN CHIẾN LƯỢC VÀ CHÍNH SÁCH KINH TẾ - TÀI CHÍNH</h2>
+        <p>Địa chỉ: Số 65, Phường Văn Miếu - Quốc Tử Giám, TP. Hà Nội.</p>
+        <p>Liên hệ: Anh.Nguyễn Công Hoan</p>
+        <p>Email: nguyenconghoan@.mof.gov.vn</p>
+        <p>Điện thoại: 036.336.76.96</p>
+        <p>Zalo: 036.336.76.96</p>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='style-form.css') }}">
+<h2>Sửa phiếu: {{ data.phieu }}</h2>
+<!-- # action="/update"> ở trang edit.html, ở trang form thì bỏ đi khi đề chuyển qua vì nếu để form sẽ chuyển qua chức năng cập nhật -->
+ <form method="POST" action="/update"> 
+    <div class="form-container">
+      <div class="form-left">
+
+        <div class="form-group">
+          <div class="form-label"> Người nhập phiếu:</div>
+          <div class="form-input">
+            <input type="text" name="nguoinhap" value=session["username"] readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(0) MaPhieu:</div>
+          <div class="form-input">
+            <input type="number" name="maphieu" value="{{ data.maphieu }}" readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(1) Họ và tên:</div>
+          <div class="form-input">
+            <input type="text" name="name" placeholder="Nhập họ tên" value="{{ data.name }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(2) Tuổi:</div>
+          <div class="form-input">
+            <input type="number" name="age" value="{{ data.age }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(3) Giới tính:</div>
+          <div class="form-input">
+            <input type="radio" name="gender" value="Nam" {% if data.gender == "Nam" %}checked{% endif %}> Nam
+            <input type="radio" name="gender" value="Nữ" {% if data.gender == "Nữ" %}checked{% endif %}> Nữ
+            <input type="radio" name="gender" value="Khác" {% if data.gender == "Khác" %}checked{% endif %}> Khác
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(4) Địa phương:</div>
+          <div class="form-input">
+            <input type="text" name="diaphuong" value="{{ data.diaphuong }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(5) Tên xã:</div>
+          <div class="form-input">
+            <input type="text" name="tenxa" value="{{ data.tenxa }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(6) Dân số:</div>
+          <div class="form-input">
+            <input type="number" name="danso" value="{{ data.danso }}">
+          </div>
+        </div>
+
+        <div class="submit-button">
+          <input type="submit" value="Cập nhật phiếu">
+        </div>
+
+      </div>
+
+      <div class="form-right">
+        <h3>DANH SÁCH LỖI</h3>
+        {% if errors %}
+          <div class="error-list">
+            {% for error in errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>

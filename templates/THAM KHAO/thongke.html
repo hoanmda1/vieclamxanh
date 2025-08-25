@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Thống kê</title>
+<style>
+.centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+}
+table {
+    border-collapse: collapse;
+    width: 600px;
+    text-align: center;
+}
+table, th, td {
+    border: 1px solid black;
+    padding: 8px;
+}
+</style>
+</head>
+<h2>THỐNG KÊ SỐ PHIẾU NHẬP</h2>
+<body>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>STT</th>
+        <th>Tài khoản người nhập</th>
+        <th>Số phiếu đã nhập</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ row["Nguời nhập"] }}</td>
+        <td>{{ row["Số phiếu"] }}</td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <th colspan="2">Tổng số phiếu</th>
+        <th>{{ tong }}</th>
+    </tr>
+     <tr>
+        <th colspan="3"><a href="{{ url_for('xuat_excel') }}" class="btn btn-success">📥 Tải về Excel</a></th>
+    </tr>
+</table>
+</body>
+</html>

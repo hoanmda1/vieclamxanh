@@ -1,0 +1,8 @@
+flask
+gunicorn
+Flask
+Flask-WTF
+pandas
+openpyxl
+flask-wtf
+wtforms

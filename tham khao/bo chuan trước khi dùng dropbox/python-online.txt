@@ -1,0 +1,7 @@
+hoanmda1/doimoisangtao2026.git`
+https://dashboard.ngrok.com/signup
+hoanmda@gmail.com
+whS#Ef93AHQEZ33
+
+HHAAV4AGNNXM4P6HN7NX7BV4P73TTPN5
+ngrok config add-authtoken 30UgtHamsDAzQJZsrr2EtieunPi_4V7DDTRZje5Uxxx5xp3pK

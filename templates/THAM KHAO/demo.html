@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biểu mẫu Flask-WTForms</title>
+</head>
+<body>
+    <h2>Nhập phiếu</h2>
+    <form method="POST">
+    {{ form.hidden_tag() }}
+    <div>{{ form.ten_san_pham.label }} {{ form.ten_san_pham(class="form-control") }}</div>
+    <div>{{ form.so_luong.label }} {{ form.so_luong(class="form-control") }}</div>
+    <div>{{ form.ngay_nhap.label }} {{ form.ngay_nhap(class="form-control") }}</div>
+    <div>{{ form.loai_san_pham.label }} {{ form.loai_san_pham(class="form-control") }}</div>
+    <div>{{ form.ghi_chu.label }} {{ form.ghi_chu(class="form-control") }}</div>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+</form>
+</body>
+</html>

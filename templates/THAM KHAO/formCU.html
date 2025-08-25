@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Phiếu điều tra dân số</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style-form.css') }}">
+<!-- XỬ LÝ LỰA CHỌN GIOI TINH THEO DIA PHUONG-->
+<script>
+        function updateLocations() {
+            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const locationSelect = document.getElementById("diaphuong");
+            locationSelect.innerHTML = "";
+
+            const diaphuong = gender === "Nam" ? {{ male_locations|tojson }} : {{ female_locations|tojson }};
+            diaphuong.forEach(function(loc) {
+                const option = document.createElement("option");
+                option.value = loc;
+                option.text = loc;
+                locationSelect.appendChild(option);
+            });
+        }
+        window.onload = updateLocations;
+    </script>
+<!-- copy đoạn này để lấy các css trong style.css nằm ở thư mục static nhìn html gọn hơn-->
+</head>
+<body>
+<h2>Phiếu điều tra nhu cầu tiêu dùng</h2>
+
+ <form method="POST">
+    <div class="form-container">
+      <div class="form-left">
+
+        <div class="form-group">
+          <div class="form-label"> Người nhập phiếu:</div>
+          <div class="form-input">
+            <input type="text" name="nguoinhap" value = "{{ session['username'] }}" readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(0) MaPhieu:</div>
+          <div class="form-input">
+            <input type="number" name="maphieu" value="{{ data.maphieu }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(1) Họ và tên:</div>
+          <div class="form-input">
+            <input type="text" name="name" placeholder="Nhập họ tên" value="{{ data.name }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(2) Tuổi:</div>
+          <div class="form-input">
+            <input type="number" name="age" value="{{ data.age }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(3) Giới tính:</div>
+          <div class="form-input">
+            <input type="radio" name="gender" value="Nam" onchange="updateLocations()" checked> Nam
+            <input type="radio" name="gender" value="Nữ" onchange="updateLocations()"> Nữ<br><br>
+            <label for="diaphuong">Tỉnh/Địa phương:</label><br>
+            <select id="diaphuong" name="diaphuong"></select><br><br>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(5) Tên xã:</div>
+          <div class="form-input">
+            <input type="text" name="tenxa" value="{{ data.tenxa }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(6) Dân số:</div>
+          <div class="form-input">
+            <input type="number" name="danso" value="{{ data.danso }}">
+          </div>
+        </div>
+
+        <div class="submit-button">
+          <input type="submit" value="Lưu phiếu">
+        </div>
+
+      </div>
+
+      <div class="form-right">
+        <h3>DANH SÁCH LỖI</h3>
+        {% if errors %}
+          <div class="error-list">
+            {% for error in errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+</body>
+</html>

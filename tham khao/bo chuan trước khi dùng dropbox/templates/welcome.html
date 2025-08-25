@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chào mừng bạn truy cập hệ thống</title>
+</head>
+<body>
+    <p> 👋 Chào <b>{{ username }}</b>, bạn đã đăng nhập thành công! </p> 
+    📄 <a href="{{ url_for('form') }}"><b>NHẬP PHIẾU KHẢO SÁT</b></a>  |<!-- goi đến def hiển thị form nhap -->
+    📋 <a href="{{ url_for('list_phieu') }}"><b> QUẢN LÝ DANH SÁCH PHIẾU</b></a>   |<!--goi def hiển thị form nhap-->
+    📊 <a href="{{ url_for('thongke') }}"><b>THỐNG KÊ PHIẾU</b></a>  |<!-- goi đến def hiển thị form nhap -->
+   	📥 <a href="{{ url_for('logout') }}"><b>ĐĂNG XUẤT</b></a><br><br>
+<div style="text-align: center;">
+<b><span style="color: red;">GIỚI THIỆU VỀ CHỨC NĂNG HỆ THỐNG PHẦN MỀM NHẬP PHIẾU ĐIỀU TRA:</Span></b></div>
+	<br><br>
+<b>1) NHẬP PHIẾU KHẢO SÁT:</b><br>  
+	<li>Dùng để nhập phiếu khảo sát<br><br>
+<b>2) QUẢN LÝ DANH SÁCH PHIẾU:</b><br>  
+	<li>Dùng để nhập phiếu khảo sát<br><br>
+<b>3) THỐNG KÊ PHIẾU:</b><br> 
+	<li>Dùng để nhập phiếu khảo sát<br><br>
+<b>4) ĐĂNG XUẤT:</b><br>
+	<li>Dùng để nhập phiếu khảo sát<br><br>
+</body>
+</html>

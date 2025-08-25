@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Phiếu điều tra dân số</title>
+  <!-- copy đoạn này để lấy các css trong style.css nằm ở thư mục static nhìn html gọn hơn-->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style-form.css') }}">
+  <!-- Xu ly logic cau 11 -->
+<script>
+  function xuLyCau11(value) {
+    const cau12 = document.getElementById("cau12");
+    const cau13 = document.getElementById("cau13");
+    const inputCau12 = document.querySelector('input[name="Cau12"]');
+    const inputCau13 = document.querySelector('input[name="Cau13"]');
+
+    // Hiển thị cả hai câu
+    cau12.style.display = "flex";
+    cau13.style.display = "flex";
+
+    if (value === "Có") {
+      inputCau12.disabled = false;
+      inputCau13.disabled = true;
+      inputCau12.focus(); // Tự nhảy sang Câu 12
+    } else if (value === "Không") {
+      inputCau12.disabled = true;
+      inputCau13.disabled = false;
+      inputCau13.focus(); // Tự nhảy sang Câu 13
+    }
+  }
+
+  // Tự động xử lý khi trang tải lại (ví dụ sau khi submit có lỗi)
+  window.onload = function() {
+    const selected = document.querySelector('input[name="Cau11"]:checked');
+    if (selected) {
+      xuLyCau11(selected.value);
+    } else {
+      document.getElementById("cau12").style.display = "none";
+      document.getElementById("cau13").style.display = "none";
+    }
+  };
+// Kết thúc xử lý logic cau 11
+    function xuLyCau14(value) {
+    const cau15 = document.getElementById("cau15");
+    const cau16 = document.getElementById("cau16");
+
+    if (value === "Có") {
+      cau15.style.display = "flex";
+      cau16.style.display = "none";
+    } else if (value === "Không") {
+      cau15.style.display = "none";
+      cau16.style.display = "flex";
+    }
+  }
+
+  // Tự động xử lý khi trang tải lại (ví dụ sau khi submit có lỗi)
+  window.onload = function() {
+    const selected = document.querySelector('input[name="Cau14"]:checked');
+    if (selected) {
+      xuLyCau11(selected.value);
+    } else {
+      document.getElementById("cau15").style.display = "none";
+      document.getElementById("cau16").style.display = "none";
+    }
+  };
+</script>
+</head>
+<body>
+  <h2>Form dành cho {{ username }}</h2>
+  <h2>Phiếu điều tra dân số</h2>
+  <form method="POST">
+    <div class="form-container">
+      <div class="form-left">
+
+        <div class="form-group">
+          <div class="form-label"> Người nhập phiếu:</div>
+          <div class="form-input">
+            <input type="text" name="nguoinhap" value="{{ nguoinhap }}" readonly>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(0) MaPhieu:</div>
+          <div class="form-input">
+            <input type="number" name="maphieu" value="{{ data.maphieu }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(1) Họ và tên:</div>
+          <div class="form-input">
+            <input type="text" name="name" placeholder="Nhập họ tên" value="{{ data.name }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(2) Tuổi:</div>
+          <div class="form-input">
+            <input type="number" name="age" value="{{ data.age }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(3) Giới tính:</div>
+          <div class="form-input">
+            <input type="radio" name="gender" value="Nam" {% if data.gender == "Nam" %}checked{% endif %}> Nam
+            <input type="radio" name="gender" value="Nữ" {% if data.gender == "Nữ" %}checked{% endif %}> Nữ
+            <input type="radio" name="gender" value="Khác" {% if data.gender == "Khác" %}checked{% endif %}> Khác
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(4) Địa phương:</div>
+          <div class="form-input">
+            <input type="text" name="diaphuong" value="{{ data.diaphuong }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(5) Tên xã:</div>
+          <div class="form-input">
+            <input type="text" name="tenxa" value="{{ data.tenxa }}">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">(6) Dân số:</div>
+          <div class="form-input">
+            <input type="number" name="danso" value="{{ data.danso }}">
+          </div>
+        </div>
+
+        <div class="form-section-title">Ghi bảng hỏi</div>
+
+        <div class="form-group">
+            <div class="form-label">Câu 11:</div>
+            <div class="form-input">
+              Trong 7 ngày qua bạn có đi làm không:
+              <input type="radio" name="Cau11" value="Có" onclick="xuLyCau11('Có')" {% if data.Cau11 == 'Có' %}checked{% endif %}> Có
+              <input type="radio" name="Cau11" value="Không" onclick="xuLyCau11('Không')" {% if data.Cau11 == 'Không' %}checked{% endif %}> Không → Chuyển Câu 13
+            </div>
+        </div>
+
+        <div class="form-group" id="cau12">
+            <div class="form-label">Câu 12:</div>
+            <div class="form-input">
+              Nếu có thì bạn làm gì:
+              <input type="text" name="Cau12" value="{{ data.Cau12 }}">
+            </div>
+        </div>
+
+        <div class="form-group" id="cau13">
+            <div class="form-label">Câu 13:</div>
+            <div class="form-input">
+              Nếu không bạn đang dự định làm gì?
+              <input type="text" name="Cau13" value="{{ data.Cau13 }}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label">Câu 14:</div>
+            <div class="form-input">
+              Bạn có tiền không:
+              <input type="radio" name="Cau14" value="Có" onclick="xuLyCau14('Có')" {% if data.Cau14 == 'Có' %}checked{% endif %}> Có
+              <input type="radio" name="Cau14" value="Không" onclick="xuLyCau14('Không')" {% if data.Cau14 == 'Không' %}checked{% endif %}> Không → Chuyển Câu 16
+            </div>
+        </div>
+
+        <div class="form-group" id="cau15">
+            <div class="form-label">Câu 15:</div>
+            <div class="form-input">
+              Có tiền bạn sẽ làm gì:
+              <input type="text" name="Cau15" value="{{ data.Cau15 }}">
+            </div>
+        </div>
+
+        <div class="form-group" id="cau16">
+            <div class="form-label">Câu 16:</div>
+            <div class="form-input">
+              Nếu không bạn sẽ làm gì?
+              <input type="text" name="Cau16" value="{{ data.Cau16 }}">
+            </div>
+        </div>
+
+        <div class="submit-button">
+          <input type="submit" value="Gửi phiếu">
+        </div>
+
+      </div>
+
+      <div class="form-right">
+        <h3>DANH SÁCH LỖI</h3>
+        {% if errors %}
+          <div class="error-list">
+            {% for error in errors %}
+              <div>{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </form>
+</body>
+</html>
